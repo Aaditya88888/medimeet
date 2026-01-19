@@ -7,13 +7,15 @@ import { deductCreditsForAppointment } from "@/actions/credits";
 import { Vonage } from "@vonage/server-sdk";
 import { addDays, addMinutes, format, isBefore, endOfDay } from "date-fns";
 import { Auth } from "@vonage/auth";
-import fs from "fs";
-import path from "path";
+// import fs from "fs";
+// import path from "path";
 
-const privateKey = fs.readFileSync(
-  path.join(process.cwd(), "lib/private.key"),
-  "utf8",
-);
+// const privateKey = fs.readFileSync(
+//   path.join(process.cwd(), "lib/private.key"),
+//   "utf8",
+// );
+
+const privateKey = process.env.VONAGE_PRIVATE_KEY.replace(/\\n/g, "\n");
 
 const credentials = new Auth({
   applicationId: process.env.VONAGE_APPLICATION_ID,
